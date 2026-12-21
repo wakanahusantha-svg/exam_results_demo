@@ -412,7 +412,7 @@ $('message').textContent='Demo verification completed.';
 
 }else{
 
-$('capmsg').textContent='Please select all three flying-animal pictures only.';
+$('capmsg').textContent='Please select all three owl pictures only.';
 
 }
 
@@ -544,27 +544,29 @@ $('rZ').textContent=profile.z;
 
 $('rCommon').textContent=profile.common;
 
-/* SUBJECT STREAM HEADING */
+/* SUBJECT STREAM */
 
 $('subjects').innerHTML='';
 
 let heading=document.createElement('div');
 
-heading.style.cssText='font-size:19px;font-weight:500;text-align:center;margin:35px auto 12px;color:#444;background:#fff2a8;display:table;padding:5px 14px;border-radius:6px';
+heading.style.cssText='font-size:17px;font-weight:500;text-align:center;margin:35px auto 12px;color:#444;background:#fff2a8;display:table;padding:5px 14px;border-radius:6px';
 
 heading.textContent='Subject Stream';
 
 $('subjects').appendChild(heading);
 
+/* STREAM NAME */
+
 let stream=document.createElement('div');
 
-stream.style.cssText='font-size:15px;font-weight:500;text-align:center;margin-bottom:28px;color:#444';
+stream.style.cssText='font-size:14px;font-weight:400;text-align:center;margin-bottom:35px;color:#444';
 
 stream.textContent='ARTS';
 
 $('subjects').appendChild(stream);
 
-/* SUBJECTS */
+/* ALL SUBJECT RESULTS UNDER ARTS */
 
 profile.subjects.forEach(([subject,grade])=>{
 
