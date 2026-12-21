@@ -300,8 +300,6 @@ hCaptcha
 
 <div class="item"><strong>Z-Score</strong><span id="rZ">—</span></div>
 
-<div class="item"><strong>Common General Test</strong><span id="rCommon">—</span></div>
-
 <div id="subjects"></div>
 
 </section>
@@ -542,15 +540,13 @@ $('rIsland').textContent=profile.island;
 
 $('rZ').textContent=profile.z;
 
-$('rCommon').textContent=profile.common;
+$('subjects').innerHTML='';
 
 /* SUBJECT STREAM */
 
-$('subjects').innerHTML='';
-
 let heading=document.createElement('div');
 
-heading.style.cssText='font-size:17px;font-weight:500;text-align:center;margin:35px auto 12px;color:#444;background:#fff2a8;display:table;padding:5px 14px;border-radius:6px';
+heading.style.cssText='font-size:20px;font-weight:500;text-align:center;margin:35px auto 12px;color:#444';
 
 heading.textContent='Subject Stream';
 
@@ -566,9 +562,41 @@ stream.textContent='ARTS';
 
 $('subjects').appendChild(stream);
 
-/* ALL SUBJECT RESULTS UNDER ARTS */
+/* SUBJECT RESULTS AND COMMON GENERAL TEST */
+
+let commonAdded=false;
+
+function addCommonTest(){
+
+if(commonAdded)return;
+
+let d=document.createElement('div');
+
+d.className='item';
+
+let strong=document.createElement('strong');
+
+strong.textContent='Common General Test';
+
+let span=document.createElement('span');
+
+span.textContent=profile.common;
+
+d.append(strong,span);
+
+$('subjects').appendChild(d);
+
+commonAdded=true;
+
+}
 
 profile.subjects.forEach(([subject,grade])=>{
+
+if(subject==='GENERAL ENGLISH'){
+
+addCommonTest();
+
+}
 
 let d=document.createElement('div');
 
@@ -587,6 +615,12 @@ d.append(strong,span);
 $('subjects').appendChild(d);
 
 });
+
+if(!commonAdded){
+
+addCommonTest();
+
+}
 
 $('resultTitle').innerHTML=ex+' <span class="yearpill">'+yr+'</span>';
 
